@@ -8,7 +8,6 @@ import matplotlib.pyplot as plt
 import numpy as np
 from PIL import Image
 import io
-import base64
 
 class CLIPAnalyzer:
     """CLIP画像・テキスト関連性分析クラス"""

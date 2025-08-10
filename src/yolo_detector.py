@@ -2,12 +2,9 @@
 YOLO物体検出機能の実装
 """
 
-import torch
 from ultralytics import YOLO
-import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-import random
 
 class YOLODetector:
     """YOLO物体検出クラス"""
