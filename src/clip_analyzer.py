@@ -39,7 +39,7 @@ class CLIPAnalyzer:
             image: 画像（PIL Image、パス、またはnumpy array）
             text1, text2, text3: 比較するテキスト
         Returns:
-            円グラフ画像, 感情フィードバック文字列
+            棒グラフ画像, 感情フィードバック文字列
         """
         if self.model is None or self.processor is None:
             return None, "😅 モデルが読み込まれていません..."
@@ -72,13 +72,13 @@ class CLIPAnalyzer:
                 logits_per_image = outputs.logits_per_image  # shape: [1, 3]
                 probs = logits_per_image.softmax(dim=-1).cpu().numpy()[0]
             
-            # 円グラフ生成
-            pie_chart = self._create_pie_chart(texts, probs)
+            # 棒グラフ生成
+            bar_chart = self._create_bar_chart(texts, probs)
             
             # 感情フィードバック生成
             emotion_feedback = self._generate_emotion_feedback(texts, probs)
             
-            return pie_chart, emotion_feedback
+            return bar_chart, emotion_feedback
             
         except Exception as e:
             return None, f"😞 分析処理でエラーが発生しました: {str(e)}"
@@ -120,6 +120,38 @@ class CLIPAnalyzer:
         plt.close()
         
         return pie_image
+    
+    def _create_bar_chart(self, texts, probabilities):
+        """棒グラフ作成"""
+        # カラーパレット
+        colors = ['#FF6B6B', '#4ECDC4', '#45B7D1']
+        
+        # 日本語フォント設定
+        plt.rcParams['font.family'] = ['Arial Unicode MS', 'Hiragino Sans', 'DejaVu Sans']
+
+        # 棒グラフ作成
+        fig, ax = plt.subplots(figsize=(8, 8))
+        
+        # パーセンテージ表示用のラベル
+        labels = [f"{text}\n{prob:.1%}" for text, prob in zip(texts, probabilities)]
+
+        # 棒グラフ作成
+        ax.bar(labels, probabilities, color=colors)
+        
+        # タイトル（英語にしてフォント問題を回避）
+        ax.set_title('Image-Text Similarity Analysis', fontsize=16, weight='bold', pad=20)
+        
+        # 図を綺麗に調整
+        plt.tight_layout()
+        
+        # PIL Imageに変換
+        buf = io.BytesIO()
+        plt.savefig(buf, format='png', dpi=150, bbox_inches='tight')
+        buf.seek(0)
+        bar_image = Image.open(buf)
+        plt.close()
+
+        return bar_image
     
     def _generate_emotion_feedback(self, texts, probabilities):
         """感情フィードバック生成"""
