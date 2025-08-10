@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw, ImageFont
 class YOLODetector:
     """YOLO物体検出クラス"""
     
-    def __init__(self, model_name="yolov8n.pt", device="cpu"):
+    def __init__(self, model_name="yolov8n", device="cpu"):
         """
         初期化
         Args:
@@ -20,6 +20,7 @@ class YOLODetector:
         print(f"YOLODetector初期化中... (device: {device})")
         
         try:
+            # モデルを自動ダウンロード（Hugging Face Spaces対応）
             self.model = YOLO(model_name)
             self.model.to(device)
             print("✅ YOLOモデル読み込み完了")
