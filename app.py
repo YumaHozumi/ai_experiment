@@ -106,7 +106,7 @@ def main():
                 with gr.Column():
                     clip_output = gr.Image(label="分析結果（円グラフ）")
                     clip_feedback = gr.Textbox(
-                        label="🤖 AI博士からのフィードバック", 
+                        label="🤖 フィードバック", 
                         lines=8, 
                         interactive=False
                     )
