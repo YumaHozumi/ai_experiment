@@ -53,7 +53,14 @@ def main():
             background: linear-gradient(45deg, #e3f2fd, #f3e5f5); 
             border-radius: 10px; 
             padding: 15px; 
-            margin: 10px 0; 
+            margin: 10px 0;
+            color: #1a1a1a !important;
+            text-shadow: 0 0 2px rgba(255, 255, 255, 0.8);
+            font-weight: 500 !important;
+        }
+        .ai-doctor strong {
+            color: #0d47a1 !important;
+            font-weight: 700 !important;
         }
         .demo-section { 
             background: #f8f9fa; 
