@@ -1,3 +1,14 @@
+---
+title: Ai Experiment
+emoji: ⚡
+colorFrom: gray
+colorTo: gray
+sdk: gradio
+sdk_version: 5.42.0
+app_file: app.py
+pinned: false
+---
+
 # 🤖 AI体験パーク
 
 AIの面白さと可能性を、誰もが手軽に、直感的に体験できるWebアプリケーション
