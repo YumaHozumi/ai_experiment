@@ -132,11 +132,17 @@ class CLIPAnalyzer:
         # 棒グラフ作成
         fig, ax = plt.subplots(figsize=(8, 8))
         
+        # 確率の降順でソート
+        sorted_indices = np.argsort(probabilities)[::-1]
+        sorted_texts = [texts[i] for i in sorted_indices]
+        sorted_probs = [probabilities[i] for i in sorted_indices]
+        sorted_colors = [colors[i] for i in sorted_indices]
+        
         # パーセンテージ表示用のラベル
-        labels = [f"{text}\n{prob:.1%}" for text, prob in zip(texts, probabilities)]
+        labels = [f"{text}\n{prob:.1%}" for text, prob in zip(sorted_texts, sorted_probs)]
 
         # 棒グラフ作成
-        ax.bar(labels, probabilities, color=colors)
+        ax.bar(labels, sorted_probs, color=sorted_colors)
         
         # タイトル（英語にしてフォント問題を回避）
         ax.set_title('Image-Text Similarity Analysis', fontsize=16, weight='bold', pad=20)
