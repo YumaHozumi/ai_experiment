@@ -48,7 +48,6 @@ def main():
     # Gradioインターフェース構築
     with gr.Blocks(
         title="AI体験パーク", 
-        theme=gr.themes.Soft(),
         css="""
         .ai-doctor { 
             background: linear-gradient(45deg, #e3f2fd, #f3e5f5); 
@@ -100,7 +99,7 @@ def main():
                 with gr.Row():
                     with gr.Column():
                         yolo_input = gr.Image(label="画像をアップロード", type="pil")
-                        yolo_btn = gr.Button("🎯 物体検出を実行！", variant="primary")
+                        yolo_btn = gr.Button("🎯 物体検出を実行！")
                     
                     with gr.Column():
                         yolo_output = gr.Image(label="検出結果")
@@ -144,7 +143,7 @@ def main():
                             text2 = gr.Textbox(label="テキスト2", placeholder="例: ねこ")
                             text3 = gr.Textbox(label="テキスト3", placeholder="例: くるま")
                         
-                        clip_btn = gr.Button("🔗 関連性を分析！", variant="primary")
+                        clip_btn = gr.Button("🔗 関連性を分析！")
                     
                     with gr.Column():
                         clip_output = gr.Image(label="分析結果（円グラフ）")
