@@ -97,9 +97,9 @@ def main():
                     clip_input = gr.Image(label="画像をアップロード", type="pil")
                     
                     with gr.Row():
-                        text1 = gr.Textbox(label="テキスト1", placeholder="例: いぬ")
-                        text2 = gr.Textbox(label="テキスト2", placeholder="例: ねこ")
-                        text3 = gr.Textbox(label="テキスト3", placeholder="例: くるま")
+                        text1 = gr.Textbox(label="テキスト1", placeholder="例: dog")
+                        text2 = gr.Textbox(label="テキスト2", placeholder="例: cat")
+                        text3 = gr.Textbox(label="テキスト3", placeholder="例: humanre")
                     
                     clip_btn = gr.Button("🔗 関連性を分析！")
                 
