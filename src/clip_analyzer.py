@@ -168,13 +168,13 @@ class CLIPAnalyzer:
         
         # 信頼度による感情表現
         if max_prob > 0.7:
-            emotion = "😍 これは素晴らしい！とても強い関連性を感じます！"
+            emotion = "😍 わあ，これはすごい！めちゃくちゃ関連してますね！"
         elif max_prob > 0.5:
-            emotion = "😊 なるほど！しっかりとした関連性がありますね！"
+            emotion = "😊 おお，なかなかいい感じですね！関連性ありそうです！"
         elif max_prob > 0.4:
-            emotion = "🙂 うーん、そこそこの関連性がありそうです。"
+            emotion = "🙂 んー，まあまあかな．そこそこ関連してるかも．"
         else:
-            emotion = "🤔 どれも同じくらいの関連性...判断が難しいです！"
+            emotion = "🤔 うーん，どれも似たり寄ったりですね…ちょっと分からないかも！"
         
         feedback = f"{emotion}\n\n"
         feedback += f"🎯 最も関連性が高い: 「{max_text}」({max_prob:.1%})\n\n"
