@@ -102,7 +102,7 @@ def main():
                     clip_btn = gr.Button("🔗 関連性を分析！")
                 
                 with gr.Column():
-                    clip_output = gr.Image(label="分析結果（円グラフ）")
+                    clip_output = gr.Image(label="分析結果（棒グラフ）")
                     clip_feedback = gr.Textbox(
                         label="🤖 フィードバック", 
                         lines=8, 
