@@ -22,10 +22,6 @@ def main():
     yolo_detector = YOLODetector(device=device)
     clip_analyzer = CLIPAnalyzer(device=device)
     
-    # デモデータ取得
-    demo_images = get_demo_images()
-    demo_texts = get_demo_texts()
-    
     # 物体検出処理関数
     def process_yolo_detection(image):
         if image is None:
@@ -72,17 +68,6 @@ def main():
         
         gr.Markdown("# 🤖 AI体験パーク")
         gr.Markdown("### AIの面白さと可能性を、誰もが手軽に体験できる！")
-        
-        # AI博士の紹介メッセージ
-        gr.Markdown(
-            """
-            <div class="ai-doctor">
-            🧑‍🔬 <strong>AI博士</strong>: こんにちは！私がAI博士です。
-            今日は一緒にAIの不思議な世界を探検しましょう！
-            </div>
-            """,
-            elem_classes=["ai-doctor"]
-        )
         
         # メインタブ
         with gr.Tab("🎯 物体検出 (YOLO)"):
