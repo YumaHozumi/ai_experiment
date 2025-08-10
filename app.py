@@ -64,7 +64,7 @@ def main():
         """
     ) as app:
         
-        gr.Markdown("# 🤖 AI体験パーク")
+        gr.Markdown("# 🤖 AI体験")
         gr.Markdown("### AIの面白さと可能性を、誰もが手軽に体験できる！")
         
         # メインタブ
@@ -77,7 +77,7 @@ def main():
                 with gr.Column():
                     yolo_output = gr.Image(label="検出結果")
                     yolo_feedback = gr.Textbox(
-                        label="🤖 AI博士からのフィードバック", 
+                        label="🤖 Aフィードバック", 
                         lines=6, 
                         interactive=False
                     )
@@ -120,7 +120,7 @@ def main():
 
 if __name__ == "__main__":
     # 基本テスト実行
-    print("🚀 AI体験パーク を起動中...")
+    print("🚀 AI体験 を起動中...")
     app = main()
     app.launch(
         server_name="127.0.0.1",
