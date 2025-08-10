@@ -7,8 +7,6 @@ import gradio as gr
 import torch
 from src.yolo_detector import YOLODetector
 from src.clip_analyzer import CLIPAnalyzer
-from src.ui_components import create_ai_doctor_message
-from utils.demo_data import get_demo_images, get_demo_texts
 
 def main():
     """メインアプリケーションの起動"""
