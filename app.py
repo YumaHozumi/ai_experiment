@@ -120,12 +120,8 @@ def main():
 
 if __name__ == "__main__":
     # 基本テスト実行
-    print("🚀 AI体験 を起動中...")
+    print("🚀 AI体験パーク を起動中...")
     app = main()
     app.launch(
-        server_name="127.0.0.1",
-        server_port=7860,
-        share=False,
-        debug=False,
-        show_error=True
+        show_error=True,
     )
