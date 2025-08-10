@@ -66,6 +66,14 @@ class YOLODetector:
         
         draw = ImageDraw.Draw(image)
         
+        # 画像サイズ取得
+        img_width, img_height = image.size
+        img_area = img_width * img_height
+        
+        # 画像サイズに基づくスケール係数計算
+        # 基準: 640x640 (約40万ピクセル) を1.0とする
+        scale_factor = max(0.5, min(3.0, (img_area / 409600) ** 0.5))
+        
         # カラーパレット（物体種類ごとの色）
         colors = [
             "#FF6B6B", "#4ECDC4", "#45B7D1", "#96CEB4", "#FFEAA7",
@@ -86,22 +94,62 @@ class YOLODetector:
                 # 色選択
                 color = colors[class_id % len(colors)]
                 
+                # バウンディングボックスの線の太さを画像サイズに応じて調整
+                line_width = max(1, int(3 * scale_factor))
+                
                 # バウンディングボックス描画
-                draw.rectangle([x1, y1, x2, y2], outline=color, width=3)
+                draw.rectangle([x1, y1, x2, y2], outline=color, width=line_width)
                 
                 # ラベル描画
                 label = f"{class_name} {confidence:.2f}"
-                # フォントサイズを画像サイズに応じて調整
-                font_size = max(12, min(24, int((x2-x1) * 0.1)))
+                
+                # フォントサイズを画像サイズとボックスサイズの両方に応じて調整
+                box_width = x2 - x1
+                box_height = y2 - y1
+                box_area = box_width * box_height
+                
+                # 基本フォントサイズを画像サイズに応じて調整
+                base_font_size = max(10, int(16 * scale_factor))
+                
+                # ボックスサイズに応じてさらに調整（小さすぎるボックスではフォントを小さく）
+                if box_area < (img_area * 0.01):  # ボックスが画像の1%以下の場合
+                    font_size = max(8, int(base_font_size * 0.7))
+                elif box_area > (img_area * 0.25):  # ボックスが画像の25%以上の場合
+                    font_size = int(base_font_size * 1.3)
+                else:
+                    font_size = base_font_size
+                
                 try:
                     font = ImageFont.truetype("/System/Library/Fonts/Arial.ttf", font_size)
                 except:
-                    font = ImageFont.load_default()
+                    try:
+                        # macOS以外の場合の代替フォント
+                        font = ImageFont.truetype("arial.ttf", font_size)
+                    except:
+                        font = ImageFont.load_default()
                 
-                # ラベル背景
-                bbox = draw.textbbox((x1, y1-25), label, font=font)
-                draw.rectangle(bbox, fill=color)
-                draw.text((x1, y1-25), label, fill="white", font=font)
+                # ラベル位置を調整（画像の端での描画対応）
+                label_y_offset = max(5, int(25 * scale_factor))
+                label_y = max(0, y1 - label_y_offset)
+                
+                # ラベル背景のサイズを取得
+                bbox = draw.textbbox((x1, label_y), label, font=font)
+                
+                # ラベル背景を半透明にして視認性向上
+                from PIL import ImageColor
+                bg_color = ImageColor.getrgb(color)
+                
+                # ラベル背景描画（パディング追加）
+                padding = max(2, int(3 * scale_factor))
+                draw.rectangle([
+                    bbox[0] - padding, 
+                    bbox[1] - padding, 
+                    bbox[2] + padding, 
+                    bbox[3] + padding
+                ], fill=color)
+                
+                # ラベルテキスト描画
+                draw.text((x1, label_y), label, fill="white", font=font)
         
         return image
     
